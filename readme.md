@@ -4,12 +4,25 @@ Insta cart is an on-demand grocery delivery service that allows customers to ord
 
 I'm really interested in marketing and product data science so I felt this would be a great project to learn more about ordering behavior can be used to influence marketing strategy.
 
+## Executive Summary
+
+- Repeat customers make up most orders but order repetition takes time to build as it takes roughly 10 orders but it takes 35 orders for a customer to find their go-to items.
+
+- Shopping follows a strong 7-day morning rhythm: IMost shoppers return every 7 days. Orders concentrate on days 0 and 1 and peak between 9:00 AM and 11:00 AM (peaking at 10:00 AM).
+- Categories split into everyday staples vs. variety buys: Fresh staples like dairy & eggs (~75%), produce, beverages, and bakery get reordered constantly, while personal care (<40%) and pantry (~41%) involve much more browsing and variety.
+- Cart order reflects shopper intent: Shoppers add their usuals to cart fast before browsing for extras.
+
 ## Objectives
 
-- Analyze Insta cart's order data and determine:
-    - What is the overall reorder rate? (i.e. what percentage of orders are from repeat customers?)
-    - How does the reorder rate vary across different product categories?
-    - Are there specific days of the week or times of day when customers are more likely to reorder?
+- What is the overall reorder rate? (i.e. what percentage of orders are from repeat customers, and how many orders do they typically place?)
+
+- How does the reorder rate vary across different product categories?
+
+- Are there specific days of the week or times of day when customers are more likely to reorder?
+
+- How do reorder rates change as customers place more orders, and how does basket size vary?
+
+- Is there a relationship between the time between orders, cart position, and the likelihood of an item being reordered?
 
 ## Dataset
 The dataset was initially provided as a set of CSV files that needed to be loaded into a pandas DataFrame. I used the pandas library to load the data and perform initial cleaning and preprocessing steps.
@@ -23,7 +36,7 @@ The CSVs:
 - aisles.csv (134 rows)
 - departments.csv (21 rows)
 
-Note that orders are tagged and grouped into:
+Orders are tagged and grouped into:
 
 - prior - Every historical order before a customer's final order (order_number 1 through N-1). THese are in order_products__prior.csv table.
 - train - The final order (N) for a subset of customers. Their product line items live in order_products__train.csv. These are the next basket (with reordered = 1 for items they bought again)
