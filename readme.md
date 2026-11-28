@@ -4,12 +4,14 @@ Insta cart is an on-demand grocery delivery service that allows customers to ord
 
 I'm really interested in marketing and product data science so I felt this would be a great project to learn more about ordering behavior can be used to influence marketing strategy.
 
-## Executive Summary
+## Summary
 
 - Repeat customers make up most orders but order repetition takes time to build as it takes roughly 10 orders but it takes 35 orders for a customer to find their go-to items.
 
 - Shopping follows a strong 7-day morning rhythm: IMost shoppers return every 7 days. Orders concentrate on days 0 and 1 and peak between 9:00 AM and 11:00 AM (peaking at 10:00 AM).
+
 - Categories split into everyday staples vs. variety buys: Fresh staples like dairy & eggs (~75%), produce, beverages, and bakery get reordered constantly, while personal care (<40%) and pantry (~41%) involve much more browsing and variety.
+
 - Cart order reflects shopper intent: Shoppers add their usuals to cart fast before browsing for extras.
 
 ## Objectives
@@ -64,7 +66,7 @@ There were zero duplicate rows and zero broken foreign keys across all 6 tables.
 94% of orders come from repeat customers while only 6% come from new customers.
 ![reorder rate](./assets/plots/repeat_customer_orders.png)
 
-MOst of these customers have 1-6 orders followed by 11-20 orders.
+Most of these customers have 1-6 orders followed by 11-20 orders.
 ![order history](./assets/plots/order_history_per_shopper.png)
 
 ### How does the reorder rate vary across different product categories?
