@@ -41,8 +41,35 @@ def build_candidate_and_target_table(
     train_orders = orders_copy.loc[
         (orders_copy["eval_set"] == "train")
         & (orders_copy["user_id"].isin(u_copy["user_id"])),
-        ["order_id", "user_id"],
+        [
+            "order_id",
+            "user_id",
+            "order_dow",
+            "order_hour_of_day",
+            "days_since_prior_order",
+        ],
     ]
+
+    train_context = train_orders[
+        ["user_id", "order_dow", "order_hour_of_day", "days_since_prior_order"]
+    ].rename(
+        columns={
+            "order_dow": "target_order_dow",
+            "order_hour_of_day": "target_order_hour_of_day",
+            "days_since_prior_order": "target_days_since_prior_order",
+        }
+    )
+    modeling_table = modeling_table.merge(
+        train_context, on="user_id", how="left", validate="many_to_one"
+    )
+    modeling_table["days_since_last_buy_total"] = (
+        modeling_table["up_days_since_last_buy"]
+        + modeling_table["target_days_since_prior_order"]
+    )
+    cycle_denom = modeling_table["prod_avg_days_between_reorders"].replace(0.0, np.nan)
+    modeling_table["days_ratio_to_prod_cycle"] = (
+        modeling_table["days_since_last_buy_total"] / cycle_denom
+    )
 
     train_purchases = (
         train_orders.merge(

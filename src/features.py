@@ -150,28 +150,24 @@ def build_product_table(items_prior_enriched: pd.DataFrame) -> pd.DataFrame:
         prod_rel_cart_pos_mean=("relative_cart_pos", "mean"),
     )
 
-    reordered_days = (
-        items_df.loc[(items_df["reordered"] == 1) & (items_df["order_number"] > 1)]
-        .groupby("product_id", as_index=False)
-        .agg(prod_avg_days_between_reorders=("days_since_prior_order", "mean"))
-    )
-
     ordered_items = items_df.sort_values(
         ["user_id", "product_id", "order_number"]
     ).copy()
-    ordered_items["order_gap"] = ordered_items.groupby(["user_id", "product_id"])[
-        "order_number"
-    ].diff()
-    reordered_order_gaps = (
+    grouped_up = ordered_items.groupby(["user_id", "product_id"])
+    ordered_items["order_gap"] = grouped_up["order_number"].diff()
+    ordered_items["days_gap"] = -grouped_up["days_before_last_order"].diff()
+
+    reordered_cadence = (
         ordered_items.loc[ordered_items["reordered"] == 1]
         .groupby("product_id", as_index=False)
-        .agg(prod_avg_orders_between_reorders=("order_gap", "mean"))
+        .agg(
+            prod_avg_days_between_reorders=("days_gap", "mean"),
+            prod_avg_orders_between_reorders=("order_gap", "mean"),
+        )
     )
 
     product_table = product_summary.merge(
-        reordered_days, on="product_id", how="left", validate="one_to_one"
-    ).merge(
-        reordered_order_gaps, on="product_id", how="left", validate="one_to_one"
+        reordered_cadence, on="product_id", how="left", validate="one_to_one"
     )
 
     return product_table
